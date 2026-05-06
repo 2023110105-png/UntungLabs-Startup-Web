@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { useTheme } from '../lib/ThemeProvider';
+import { useTheme } from '../hooks/useTheme';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
