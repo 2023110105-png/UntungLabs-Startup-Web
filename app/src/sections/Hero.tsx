@@ -76,7 +76,7 @@ export default function Hero() {
   const [typedLines, setTypedLines] = useState<{ text: string; className: string }[]>([]);
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const [currentCharIndex, setCurrentCharIndex] = useState(0);
-  const [isTypingComplete, setIsTypingComplete] = useState(false);
+  const isTypingComplete = currentLineIndex >= terminalContent.length;
   const [userInput, setUserInput] = useState('');
   const typingStarted = useRef(false);
 
@@ -102,21 +102,17 @@ export default function Hero() {
 
   useEffect(() => {
     if (!typingStarted.current) return;
-    if (currentLineIndex >= terminalContent.length) {
-      setIsTypingComplete(true);
-      return;
-    }
+    if (currentLineIndex >= terminalContent.length) return;
 
     const line = terminalContent[currentLineIndex];
-    if (!line.text) {
-      setTypedLines((prev) => [...prev, { text: '', className: '' }]);
-      setCurrentLineIndex((prev) => prev + 1);
-      setCurrentCharIndex(0);
-      return;
-    }
-
     const duration = line.text.length < 5 ? 20 : 5;
     const timer = setTimeout(() => {
+      if (!line.text) {
+        setTypedLines((prev) => [...prev, { text: '', className: '' }]);
+        setCurrentLineIndex((prev) => prev + 1);
+        setCurrentCharIndex(0);
+        return;
+      }
       if (currentCharIndex < line.text.length) {
         setCurrentCharIndex((prev) => prev + 1);
       } else {
@@ -127,7 +123,7 @@ export default function Hero() {
     }, duration);
 
     return () => clearTimeout(timer);
-  }, [currentLineIndex, currentCharIndex, typingStarted.current]);
+  }, [currentLineIndex, currentCharIndex]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (!isTypingComplete) return;

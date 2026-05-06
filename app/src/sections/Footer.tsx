@@ -7,9 +7,9 @@ const productLinks = [
 ];
 
 const companyLinks = [
-  { label: 'About', href: '#capabilities' },
-  { label: 'Careers', href: '#' },
-  { label: 'Blog', href: '#' },
+  { label: 'Vision', href: '#vision' },
+  { label: 'Team', href: '#team' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'Contact', href: '#cta' },
 ];
 

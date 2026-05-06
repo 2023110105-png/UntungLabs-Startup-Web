@@ -24,8 +24,9 @@ export default function Navigation() {
 
   const navLinks = [
     { label: 'Products', id: 'products' },
-    { label: 'Ecosystem', id: 'how-it-works' },
-    { label: 'About', id: 'capabilities' },
+    { label: 'Pricing', id: 'pricing' },
+    { label: 'Integrations', id: 'integrations' },
+    { label: 'Team', id: 'team' },
     { label: 'Contact', id: 'cta' },
   ];
 
