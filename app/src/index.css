@@ -4,14 +4,58 @@
 
 @layer base {
   :root {
+    /* Light theme (default) */
+    --canvas: #ffffff;
+    --surface: #f8f8fc;
+    --text-primary: #0f0f1a;
+    --text-secondary: #52525b;
+    --text-muted: #a1a1aa;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-hover: rgba(0, 0, 0, 0.12);
+    --border-hover-strong: rgba(0, 0, 0, 0.25);
+
+    /* shadcn variables — light */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 10% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 262 83% 58%;
+    --radius: 0.625rem;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --canvas: #0a0a0f;
+    --surface: #141419;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1aa;
+    --text-muted: #52525b;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    --border-hover-strong: rgba(255, 255, 255, 0.25);
+
+    /* shadcn variables — dark */
     --background: 240 6% 4%;
     --foreground: 0 0% 96%;
     --card: 240 5% 8%;
     --card-foreground: 0 0% 96%;
     --popover: 240 5% 8%;
     --popover-foreground: 0 0% 96%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
     --secondary: 240 4% 16%;
     --secondary-foreground: 0 0% 96%;
     --muted: 240 4% 16%;
@@ -22,15 +66,16 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 4% 16%;
     --input: 240 4% 16%;
-    --ring: 262 83% 58%;
-    --radius: 0.625rem;
+
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-[#0a0a0f] text-[#f5f5f7];
+    @apply bg-[var(--canvas)] text-[var(--text-primary)];
     font-family: 'DM Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -51,11 +96,13 @@
   }
 
   .card-surface {
-    @apply bg-[#141419] border border-white/[0.06] rounded-2xl;
+    @apply bg-[var(--surface)] border rounded-2xl;
+    border-color: var(--border-subtle);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
   .card-surface:hover {
-    @apply border-white/[0.12];
+    border-color: var(--border-hover);
   }
 
   .btn-primary {
@@ -65,8 +112,14 @@
   }
 
   .btn-secondary {
-    @apply border border-white/[0.12] bg-transparent text-[#f5f5f7] px-5 py-2 rounded-full text-sm font-medium tracking-wide;
-    @apply hover:border-white/[0.25] transition-all duration-300;
+    @apply bg-transparent px-5 py-2 rounded-full text-sm font-medium tracking-wide;
+    @apply transition-all duration-300;
+    border: 1px solid var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-hover-strong);
   }
 }
 
@@ -124,14 +177,21 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: var(--canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--text-muted);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: var(--text-secondary);
+}
+
+/* Theme transition helpers */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: ease;
+  transition-duration: 0.2s;
 }
