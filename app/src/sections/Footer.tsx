@@ -28,7 +28,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/[0.06] bg-[#0a0a0f]">
+    <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6 pt-16 pb-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
           {/* Brand Column */}
@@ -64,21 +64,21 @@ export default function Footer() {
                   fill="none"
                 />
               </svg>
-              <span className="text-[#f5f5f7] font-semibold">
-                untung<span className="text-[#a1a1aa]">labs</span>
+              <span className="text-[var(--text-primary)] font-semibold">
+                untung<span className="text-[var(--text-secondary)]">labs</span>
               </span>
             </a>
-            <p className="text-xs tracking-[0.05em] text-[#52525b] mb-6">
+            <p className="text-xs tracking-[0.05em] text-[var(--text-muted)] mb-6">
               Building systems. Empowering businesses.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="text-[#52525b] hover:text-[#f5f5f7] transition-colors">
+              <a href="#" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
                 <Github size={20} />
               </a>
-              <a href="#" className="text-[#52525b] hover:text-[#f5f5f7] transition-colors">
+              <a href="#" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="text-[#52525b] hover:text-[#f5f5f7] transition-colors">
+              <a href="#" className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
                 <Twitter size={20} />
               </a>
             </div>
@@ -86,7 +86,7 @@ export default function Footer() {
 
           {/* Products */}
           <div>
-            <h4 className="text-xs font-medium tracking-[0.1em] text-[#f5f5f7] uppercase mb-4">
+            <h4 className="text-xs font-medium tracking-[0.1em] text-[var(--text-primary)] uppercase mb-4">
               Products
             </h4>
             <ul className="flex flex-col gap-3">
@@ -94,7 +94,7 @@ export default function Footer() {
                 <li key={i}>
                   <button
                     onClick={() => scrollTo(link.href)}
-                    className="text-sm text-[#a1a1aa] hover:text-[#f5f5f7] transition-colors"
+                    className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                   >
                     {link.label}
                   </button>
@@ -105,7 +105,7 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-xs font-medium tracking-[0.1em] text-[#f5f5f7] uppercase mb-4">
+            <h4 className="text-xs font-medium tracking-[0.1em] text-[var(--text-primary)] uppercase mb-4">
               Company
             </h4>
             <ul className="flex flex-col gap-3">
@@ -113,7 +113,7 @@ export default function Footer() {
                 <li key={i}>
                   <button
                     onClick={() => scrollTo(link.href)}
-                    className="text-sm text-[#a1a1aa] hover:text-[#f5f5f7] transition-colors"
+                    className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                   >
                     {link.label}
                   </button>
@@ -124,7 +124,7 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <h4 className="text-xs font-medium tracking-[0.1em] text-[#f5f5f7] uppercase mb-4">
+            <h4 className="text-xs font-medium tracking-[0.1em] text-[var(--text-primary)] uppercase mb-4">
               Connect
             </h4>
             <ul className="flex flex-col gap-3">
@@ -132,7 +132,7 @@ export default function Footer() {
                 <li key={i}>
                   <a
                     href={link.href}
-                    className="text-sm text-[#a1a1aa] hover:text-[#f5f5f7] transition-colors"
+                    className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -143,15 +143,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-white/[0.06] flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-[#52525b]">
+        <div className="mt-12 pt-6 border-t border-[var(--border-subtle)] flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-[var(--text-muted)]">
             © 2025 UntungLabs. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-xs text-[#52525b] hover:text-[#f5f5f7] transition-colors">
+            <a href="#" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-xs text-[#52525b] hover:text-[#f5f5f7] transition-colors">
+            <a href="#" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
               Terms of Service
             </a>
           </div>

@@ -58,11 +58,11 @@ const getColorClass = (className: string): string => {
     'c-string': 'text-[#34d399]',
     'c-type': 'text-[#60a5fa]',
     'c-comment': 'text-[#71717a]',
-    'c-plain': 'text-[#a1a1aa]',
-    'c-default': 'text-[#f5f5f7]',
-    'c-prompt': 'text-white',
+    'c-plain': 'text-[var(--text-secondary)]',
+    'c-default': 'text-[var(--text-primary)]',
+    'c-prompt': 'text-[var(--text-primary)]',
   };
-  return colorMap[className] || 'text-[#a1a1aa]';
+  return colorMap[className] || 'text-[var(--text-secondary)]';
 };
 
 export default function Hero() {
@@ -162,14 +162,14 @@ export default function Hero() {
           <div className="flex flex-col gap-6">
             <p
               ref={eyebrowRef}
-              className="text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase opacity-0 translate-y-5"
+              className="text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase opacity-0 translate-y-5"
             >
               Product Lab for Modern Business
             </p>
 
             <h1
               ref={headlineRef}
-              className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[0.95] tracking-[-0.03em] text-[#f5f5f7]"
+              className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[0.95] tracking-[-0.03em] text-[var(--text-primary)]"
             >
               <span className="line block opacity-0 translate-y-10">We build systems</span>
               <span className="line block opacity-0 translate-y-10">
@@ -180,7 +180,7 @@ export default function Hero() {
 
             <p
               ref={sublineRef}
-              className="text-base md:text-lg text-[#a1a1aa] max-w-[520px] leading-relaxed opacity-0 translate-y-5"
+              className="text-base md:text-lg text-[var(--text-secondary)] max-w-[520px] leading-relaxed opacity-0 translate-y-5"
             >
               UntungLabs is a product lab developing tools for operations, analytics, and commerce
               — built to scale with your business.
@@ -202,16 +202,16 @@ export default function Hero() {
             ref={terminalRef}
             className="opacity-0 scale-[0.95]"
           >
-            <div className="bg-[#141419] border border-white/[0.06] rounded-xl overflow-hidden shadow-2xl">
+            <div className="bg-[var(--surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden shadow-2xl">
               {/* Terminal header */}
-              <div className="flex items-center gap-3 px-5 py-3 border-b border-white/[0.06]">
+              <div className="flex items-center gap-3 px-5 py-3 border-b border-[var(--border-subtle)]">
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-[#ef4444]" />
                   <div className="w-3 h-3 rounded-full bg-[#eab308]" />
                   <div className="w-3 h-3 rounded-full bg-[#22c55e]" />
                 </div>
-                <div className="ml-2 bg-white/[0.04] px-3 py-1 rounded-md">
-                  <span className="text-xs text-[#52525b] font-mono">untunglabs.ts</span>
+                <div className="ml-2 bg-[var(--surface)] px-3 py-1 rounded-md">
+                  <span className="text-xs text-[var(--text-muted)] font-mono">untunglabs.ts</span>
                 </div>
               </div>
 
@@ -232,7 +232,7 @@ export default function Hero() {
                   </div>
                 )}
                 {isTypingComplete && (
-                  <div className="flex items-center gap-1 text-white mt-2">
+                  <div className="flex items-center gap-1 text-[var(--text-primary)] mt-2">
                     <span>&gt;</span>
                     <span>{userInput}</span>
                     <span className="inline-block w-2 h-4 bg-[#7c3aed] animate-pulse" />

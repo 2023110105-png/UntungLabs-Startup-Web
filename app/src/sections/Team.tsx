@@ -61,17 +61,17 @@ export default function Team() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="team" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="team" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         <div className="text-center mb-16">
-          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mb-4">
+          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mb-4">
             The People Behind It
           </p>
-          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7] mb-4">
+          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)] mb-4">
             Built by operators.{' '}
             <span className="gradient-text">For operators.</span>
           </h2>
-          <p className="animate-header text-base text-[#a1a1aa] max-w-[560px] mx-auto leading-relaxed">
+          <p className="animate-header text-base text-[var(--text-secondary)] max-w-[560px] mx-auto leading-relaxed">
             We are a small team with deep scars from running real businesses. We know what
             breaks at 3 AM on a Saturday — because we have lived it.
           </p>
@@ -89,20 +89,20 @@ export default function Team() {
                 {founder.initials}
               </div>
 
-              <h3 className="text-xl font-semibold text-[#f5f5f7] mb-1">{founder.name}</h3>
+              <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-1">{founder.name}</h3>
               <p className="text-sm text-[#a78bfa] mb-4">{founder.role}</p>
-              <p className="text-sm text-[#a1a1aa] leading-relaxed mb-6">{founder.bio}</p>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">{founder.bio}</p>
 
               <div className="flex justify-center gap-4">
                 <a
                   href={founder.links.linkedin}
-                  className="text-[#52525b] hover:text-[#f5f5f7] transition-colors"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                 >
                   <Linkedin size={20} />
                 </a>
                 <a
                   href={founder.links.twitter}
-                  className="text-[#52525b] hover:text-[#f5f5f7] transition-colors"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                 >
                   <Twitter size={20} />
                 </a>

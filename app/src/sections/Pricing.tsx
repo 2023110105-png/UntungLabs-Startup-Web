@@ -107,18 +107,18 @@ export default function Pricing() {
   };
 
   return (
-    <section ref={sectionRef} id="pricing" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="pricing" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         <div className="text-center mb-16">
           <div className="animate-header inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/20 text-[#a78bfa] text-xs font-medium tracking-wide mb-6">
             <Sparkles size={14} />
             Pricing coming soon
           </div>
-          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7] mb-4">
+          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)] mb-4">
             Free during beta.{' '}
             <span className="gradient-text">Fair pricing after.</span>
           </h2>
-          <p className="animate-header text-base text-[#a1a1aa] max-w-[560px] mx-auto leading-relaxed">
+          <p className="animate-header text-base text-[var(--text-secondary)] max-w-[560px] mx-auto leading-relaxed">
             We are not guessing at price points. Early partners shape the tiers. Join now and
             lock in founding-member rates when we launch commercially.
           </p>
@@ -144,18 +144,18 @@ export default function Pricing() {
               )}
 
               <div className="mb-6">
-                <h3 className="text-lg font-semibold text-[#f5f5f7] mb-1">{tier.name}</h3>
-                <p className="text-sm text-[#52525b]">{tier.description}</p>
+                <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-1">{tier.name}</h3>
+                <p className="text-sm text-[var(--text-muted)]">{tier.description}</p>
               </div>
 
               <div className="mb-8">
-                <span className="text-4xl font-bold text-[#f5f5f7]">{tier.price}</span>
-                <span className="text-sm text-[#52525b] ml-2">{tier.period}</span>
+                <span className="text-4xl font-bold text-[var(--text-primary)]">{tier.price}</span>
+                <span className="text-sm text-[var(--text-muted)] ml-2">{tier.period}</span>
               </div>
 
               <ul className="flex flex-col gap-3 mb-8 flex-grow">
                 {tier.features.map((feature, j) => (
-                  <li key={j} className="flex items-start gap-3 text-sm text-[#a1a1aa]">
+                  <li key={j} className="flex items-start gap-3 text-sm text-[var(--text-secondary)]">
                     <Check
                       size={16}
                       className="shrink-0 mt-0.5"
@@ -171,7 +171,7 @@ export default function Pricing() {
                 className={`w-full py-2.5 rounded-full text-sm font-medium tracking-wide transition-all duration-300 ${
                   tier.highlight
                     ? 'bg-[#7c3aed] text-white hover:bg-[#8b5cf6]'
-                    : 'border border-white/[0.12] text-[#f5f5f7] hover:border-white/[0.25]'
+                    : 'border border-[var(--border-hover)] text-[var(--text-primary)] hover:border-[var(--border-hover-strong)]'
                 }`}
               >
                 {tier.cta}
@@ -180,7 +180,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        <p className="text-center text-xs text-[#52525b] mt-10">
+        <p className="text-center text-xs text-[var(--text-muted)] mt-10">
           No credit card required for beta access. Pricing will be announced publicly before
           any charges begin.
         </p>

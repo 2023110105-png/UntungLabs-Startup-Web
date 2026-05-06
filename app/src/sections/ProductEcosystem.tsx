@@ -76,17 +76,17 @@ export default function ProductEcosystem() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="products" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="products" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mb-4">
+          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mb-4">
             Our Products
           </p>
-          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7] mb-4">
+          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)] mb-4">
             One ecosystem. Three operational pillars.
           </h2>
-          <p className="animate-header text-base text-[#a1a1aa] max-w-[560px] mx-auto leading-relaxed">
+          <p className="animate-header text-base text-[var(--text-secondary)] max-w-[560px] mx-auto leading-relaxed">
             Each product is a standalone solution. Together, they form the operating system for a modern business.
           </p>
         </div>
@@ -116,16 +116,16 @@ export default function ProductEcosystem() {
                 </div>
 
                 {/* Name & Tagline */}
-                <h3 className="text-xl font-semibold text-[#f5f5f7] mb-2">{product.name}</h3>
-                <p className="text-sm text-[#a1a1aa] mb-4">{product.tagline}</p>
+                <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2">{product.name}</h3>
+                <p className="text-sm text-[var(--text-secondary)] mb-4">{product.tagline}</p>
 
                 {/* Description */}
-                <p className="text-sm text-[#a1a1aa] leading-relaxed mb-6">{product.description}</p>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-6">{product.description}</p>
 
                 {/* Features */}
                 <ul className="flex flex-col gap-2.5 mb-8 flex-grow">
                   {product.features.map((feature, j) => (
-                    <li key={j} className="flex items-center gap-2.5 text-sm text-[#a1a1aa]">
+                    <li key={j} className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
                       <CheckCircle2 size={16} className="text-[#10b981] shrink-0" />
                       {feature}
                     </li>

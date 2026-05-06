@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../lib/ThemeProvider';
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,9 +37,10 @@ export default function Navigation() {
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center transition-all duration-500 ${
         scrolled
-          ? 'bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/[0.06]'
+          ? 'bg-[var(--canvas)]/80 backdrop-blur-xl border-b'
           : 'bg-transparent'
       }`}
+      style={{ borderColor: scrolled ? 'var(--border-subtle)' : 'transparent' }}
     >
       <div className="max-w-[1280px] mx-auto w-full px-6 flex items-center justify-between">
         {/* Logo */}
@@ -79,8 +82,8 @@ export default function Navigation() {
               fill="none"
             />
           </svg>
-          <span className="text-[#f5f5f7] font-semibold text-lg tracking-tight">
-            untung<span className="text-[#a1a1aa]">labs</span>
+          <span className="text-[var(--text-primary)] font-semibold text-lg tracking-tight">
+            untung<span className="text-[var(--text-secondary)]">labs</span>
           </span>
         </a>
 
@@ -90,7 +93,7 @@ export default function Navigation() {
             <button
               key={link.id}
               onClick={() => scrollToSection(link.id)}
-              className="relative text-sm font-medium tracking-[0.05em] text-[#a1a1aa] hover:text-[#f5f5f7] transition-colors duration-300 group"
+              className="relative text-sm font-medium tracking-[0.05em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-300 group"
             >
               {link.label}
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-[#7c3aed] group-hover:w-full transition-all duration-300" />
@@ -98,8 +101,15 @@ export default function Navigation() {
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="hidden md:block">
+        {/* Theme + CTA */}
+        <div className="hidden md:flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)] transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
           <button
             onClick={() => scrollToSection('cta')}
             className="btn-primary text-xs"
@@ -110,7 +120,7 @@ export default function Navigation() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-[#f5f5f7] p-2"
+          className="md:hidden text-[var(--text-primary)] p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -119,13 +129,13 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="absolute top-[72px] left-0 right-0 bg-[#0a0a0f]/95 backdrop-blur-xl border-b border-white/[0.06] md:hidden">
+        <div className="absolute top-[72px] left-0 right-0 bg-[var(--canvas)]/95 backdrop-blur-xl border-b md:hidden" style={{ borderColor: 'var(--border-subtle)' }}>
           <div className="px-6 py-6 flex flex-col gap-4">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className="text-left text-sm font-medium tracking-[0.05em] text-[#a1a1aa] hover:text-[#f5f5f7] transition-colors py-2"
+                className="text-left text-sm font-medium tracking-[0.05em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors py-2"
               >
                 {link.label}
               </button>

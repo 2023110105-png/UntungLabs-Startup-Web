@@ -120,17 +120,17 @@ export default function HowItWorks() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="how-it-works" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="how-it-works" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-20">
-          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mb-4">
+          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mb-4">
             How It Works
           </p>
-          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7] mb-4">
+          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)] mb-4">
             From data chaos to operational clarity.
           </h2>
-          <p className="animate-header text-base text-[#a1a1aa] max-w-[480px] mx-auto leading-relaxed">
+          <p className="animate-header text-base text-[var(--text-secondary)] max-w-[480px] mx-auto leading-relaxed">
             Connect your channels. Let the system handle the rest.
           </p>
         </div>
@@ -138,7 +138,7 @@ export default function HowItWorks() {
         {/* Timeline */}
         <div ref={stepsRef} className="relative">
           {/* Desktop horizontal line */}
-          <div className="hidden md:block absolute top-[60px] left-0 right-0 h-[2px] bg-white/[0.06]">
+          <div className="hidden md:block absolute top-[60px] left-0 right-0 h-[2px] bg-[var(--border-subtle)]">
             <div
               ref={lineFillRef}
               className="absolute inset-0 origin-left"
@@ -149,7 +149,7 @@ export default function HowItWorks() {
           </div>
 
           {/* Mobile vertical line */}
-          <div className="md:hidden absolute top-0 bottom-0 left-[28px] w-[2px] bg-white/[0.06]">
+          <div className="md:hidden absolute top-0 bottom-0 left-[28px] w-[2px] bg-[var(--border-subtle)]">
             <div
               className="absolute inset-0 origin-top"
               style={{
@@ -164,18 +164,18 @@ export default function HowItWorks() {
               <div key={i} className="relative flex md:flex-col items-start md:items-center gap-6 md:gap-0">
                 {/* Node */}
                 <div
-                  className="step-node relative z-10 w-12 h-12 rounded-full border-2 border-[#7c3aed] bg-[#0a0a0f] flex items-center justify-center shrink-0 md:mb-8"
+                  className="step-node relative z-10 w-12 h-12 rounded-full border-2 border-[#7c3aed] bg-[var(--canvas)] flex items-center justify-center shrink-0 md:mb-8"
                 >
                   <step.icon size={20} className="text-[#7c3aed]" />
                 </div>
 
                 {/* Content */}
                 <div className="step-content md:text-center">
-                  <span className="text-xs font-medium tracking-[0.1em] text-[#52525b] block mb-2">
+                  <span className="text-xs font-medium tracking-[0.1em] text-[var(--text-muted)] block mb-2">
                     {step.number}
                   </span>
-                  <h3 className="text-lg font-semibold text-[#f5f5f7] mb-2">{step.title}</h3>
-                  <p className="text-sm text-[#a1a1aa] leading-relaxed max-w-[260px]">
+                  <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2">{step.title}</h3>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-[260px]">
                     {step.description}
                   </p>
                 </div>

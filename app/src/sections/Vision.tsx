@@ -84,7 +84,7 @@ export default function Vision() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="vision" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="vision" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Manifesto Header */}
         <div className="max-w-[720px] mx-auto text-center relative mb-20">
@@ -97,7 +97,7 @@ export default function Vision() {
           </div>
 
           <div ref={textRef} className="relative z-10">
-            <h2 className="animate-line text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7]">
+            <h2 className="animate-line text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)]">
               We're not building tools.
             </h2>
             <h2 className="animate-line text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] mt-2">
@@ -105,7 +105,7 @@ export default function Vision() {
               <span className="gradient-text">infrastructure</span>{' '}
               for modern business.
             </h2>
-            <p className="animate-line text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mt-8">
+            <p className="animate-line text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mt-8">
               — UntungLabs Manifesto
             </p>
           </div>
@@ -116,13 +116,13 @@ export default function Vision() {
           {pillars.map((pillar, i) => (
             <div
               key={i}
-              className="pillar-card card-surface p-8 hover:border-white/[0.12] transition-all duration-400 hover:-translate-y-1"
+              className="pillar-card card-surface p-8 hover:border-[var(--border-hover)] transition-all duration-400 hover:-translate-y-1"
             >
               <div className="w-10 h-10 rounded-lg bg-[#7c3aed]/10 flex items-center justify-center mb-5">
                 <pillar.icon size={20} className="text-[#7c3aed]" />
               </div>
-              <h3 className="text-lg font-semibold text-[#f5f5f7] mb-3">{pillar.title}</h3>
-              <p className="text-sm text-[#a1a1aa] leading-relaxed">{pillar.text}</p>
+              <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-3">{pillar.title}</h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{pillar.text}</p>
             </div>
           ))}
         </div>

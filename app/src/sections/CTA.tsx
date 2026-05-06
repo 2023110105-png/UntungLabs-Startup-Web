@@ -96,7 +96,7 @@ export default function CTA() {
           <div>
             <h2
               ref={headlineRef}
-              className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[0.95] tracking-[-0.03em] text-[#f5f5f7] mb-6"
+              className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[0.95] tracking-[-0.03em] text-[var(--text-primary)] mb-6"
             >
               {words.map((word, i) => (
                 <span key={i} className="word inline-block mr-[0.3em]">
@@ -111,7 +111,7 @@ export default function CTA() {
 
             <p
               ref={sublineRef}
-              className="text-base md:text-lg text-[#a1a1aa] max-w-[480px] leading-relaxed"
+              className="text-base md:text-lg text-[var(--text-secondary)] max-w-[480px] leading-relaxed"
             >
               Whether you're modernizing one store or unifying a multi-channel operation — we build
               the infrastructure that scales with you. Join the waitlist and be the first to access
@@ -134,10 +134,10 @@ export default function CTA() {
                   <div className="w-14 h-14 rounded-full bg-[#16a34a]/15 flex items-center justify-center mx-auto mb-4">
                     <CheckCircle2 size={28} className="text-[#16a34a]" />
                   </div>
-                  <h3 className="text-xl font-semibold text-[#f5f5f7] mb-2">
+                  <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2">
                     You're on the list!
                   </h3>
-                  <p className="text-sm text-[#a1a1aa] leading-relaxed">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                     We'll reach out shortly with early access details. Thank you for believing in
                     what we're building.
                   </p>
@@ -145,7 +145,7 @@ export default function CTA() {
               ) : (
                 <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-5">
                   <div>
-                    <label htmlFor="name" className="block text-xs font-medium tracking-[0.05em] text-[#52525b] uppercase mb-2">
+                    <label htmlFor="name" className="block text-xs font-medium tracking-[0.05em] text-[var(--text-muted)] uppercase mb-2">
                       Full Name
                     </label>
                     <input
@@ -155,12 +155,12 @@ export default function CTA() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Your name"
-                      className="w-full bg-[#0a0a0f] border border-white/[0.08] rounded-lg px-4 py-3 text-sm text-[#f5f5f7] placeholder:text-[#52525b] focus:outline-none focus:border-[#7c3aed]/50 focus:ring-1 focus:ring-[#7c3aed]/20 transition-all"
+                      className="w-full bg-[var(--canvas)] border border-[var(--border-subtle)] rounded-lg px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#7c3aed]/50 focus:ring-1 focus:ring-[#7c3aed]/20 transition-all"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block text-xs font-medium tracking-[0.05em] text-[#52525b] uppercase mb-2">
+                    <label htmlFor="email" className="block text-xs font-medium tracking-[0.05em] text-[var(--text-muted)] uppercase mb-2">
                       Email Address
                     </label>
                     <input
@@ -170,12 +170,12 @@ export default function CTA() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@company.com"
-                      className="w-full bg-[#0a0a0f] border border-white/[0.08] rounded-lg px-4 py-3 text-sm text-[#f5f5f7] placeholder:text-[#52525b] focus:outline-none focus:border-[#7c3aed]/50 focus:ring-1 focus:ring-[#7c3aed]/20 transition-all"
+                      className="w-full bg-[var(--canvas)] border border-[var(--border-subtle)] rounded-lg px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#7c3aed]/50 focus:ring-1 focus:ring-[#7c3aed]/20 transition-all"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="businessType" className="block text-xs font-medium tracking-[0.05em] text-[#52525b] uppercase mb-2">
+                    <label htmlFor="businessType" className="block text-xs font-medium tracking-[0.05em] text-[var(--text-muted)] uppercase mb-2">
                       Business Type
                     </label>
                     <select
@@ -183,10 +183,10 @@ export default function CTA() {
                       required
                       value={formData.businessType}
                       onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-                      className="w-full bg-[#0a0a0f] border border-white/[0.08] rounded-lg px-4 py-3 text-sm text-[#f5f5f7] focus:outline-none focus:border-[#7c3aed]/50 focus:ring-1 focus:ring-[#7c3aed]/20 transition-all appearance-none"
+                      className="w-full bg-[var(--canvas)] border border-[var(--border-subtle)] rounded-lg px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[#7c3aed]/50 focus:ring-1 focus:ring-[#7c3aed]/20 transition-all appearance-none"
                       style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
                     >
-                      <option value="" disabled className="text-[#52525b]">
+                      <option value="" disabled className="text-[var(--text-muted)]">
                         Select your industry
                       </option>
                       <option value="retail">Retail</option>
@@ -215,7 +215,7 @@ export default function CTA() {
                     )}
                   </button>
 
-                  <p className="text-[11px] text-[#52525b] text-center leading-relaxed">
+                  <p className="text-[11px] text-[var(--text-muted)] text-center leading-relaxed">
                     No spam. We'll only email you about beta access and product updates.
                   </p>
                 </form>

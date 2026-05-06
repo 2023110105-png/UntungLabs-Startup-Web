@@ -101,18 +101,18 @@ export default function Capabilities() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="capabilities" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="capabilities" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Header */}
         <div className="mb-16">
-          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mb-4">
+          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mb-4">
             What We Do
           </p>
-          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7] mb-4">
+          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)] mb-4">
             We are not an agency. We are a{' '}
             <span className="gradient-text">product lab.</span>
           </h2>
-          <p className="animate-header text-base text-[#a1a1aa] max-w-[480px] leading-relaxed">
+          <p className="animate-header text-base text-[var(--text-secondary)] max-w-[480px] leading-relaxed">
             Our focus is on building systems, not billing hours.
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function Capabilities() {
           {capabilities.map((cap, i) => (
             <div
               key={i}
-              className={`capability-card card-surface p-8 hover:border-white/[0.12] transition-all duration-400 hover:-translate-y-1 group ${cap.span}`}
+              className={`capability-card card-surface p-8 hover:border-[var(--border-hover)] transition-all duration-400 hover:-translate-y-1 group ${cap.span}`}
             >
               {cap.fullWidth && (
                 <div
@@ -139,8 +139,8 @@ export default function Capabilities() {
                   <cap.icon size={20} className="text-[#7c3aed]" />
                 </div>
 
-                <h3 className="text-lg font-semibold text-[#f5f5f7] mb-3">{cap.title}</h3>
-                <p className="text-sm text-[#a1a1aa] leading-relaxed">{cap.description}</p>
+                <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-3">{cap.title}</h3>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{cap.description}</p>
 
                 {cap.tall && (
                   <div className="mt-auto pt-6">

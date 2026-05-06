@@ -88,14 +88,14 @@ export default function SocialProof() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="status" className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} id="status" className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-12">
-          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mb-4">
+          <p className="animate-header text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mb-4">
             Where We Are Today
           </p>
-          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7]">
+          <h2 className="animate-header text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)]">
             Honest progress. Real systems. No vanity metrics.
           </h2>
         </div>
@@ -116,7 +116,7 @@ export default function SocialProof() {
               >
                 <pill.icon size={20} style={{ color: pill.color }} />
               </div>
-              <p className="text-sm font-medium text-[#f5f5f7]">
+              <p className="text-sm font-medium text-[var(--text-primary)]">
                 {pill.label === '15 Early Partners Onboarded'
                   ? `${partnerCount} Early Partners Onboarded`
                   : pill.label}
@@ -132,19 +132,19 @@ export default function SocialProof() {
               className="absolute top-0 left-0 w-1 h-full"
               style={{ background: 'linear-gradient(180deg, #7c3aed, #c026d3)' }}
             />
-            <p className="text-lg text-[#f5f5f7] leading-relaxed mb-6 pl-4">
+            <p className="text-lg text-[var(--text-primary)] leading-relaxed mb-6 pl-4">
               We are currently testing untungPOS with a small group of F&B and retail operators in
               Jakarta. Their feedback is shaping every feature we ship next. If you run a
               multi-outlet business and want to co-build the system with us — we want to hear from
               you.
             </p>
             <div className="flex items-center gap-3 pl-4">
-              <div className="w-10 h-10 rounded-full bg-[#141419] border border-white/[0.08] flex items-center justify-center">
-                <span className="text-xs font-semibold text-[#a1a1aa]">UL</span>
+              <div className="w-10 h-10 rounded-full bg-[var(--surface)] border border-[var(--border-subtle)] flex items-center justify-center">
+                <span className="text-xs font-semibold text-[var(--text-secondary)]">UL</span>
               </div>
               <div>
-                <p className="text-sm font-medium text-[#f5f5f7]">UntungLabs Team</p>
-                <p className="text-xs text-[#52525b]">Jakarta, Indonesia</p>
+                <p className="text-sm font-medium text-[var(--text-primary)]">UntungLabs Team</p>
+                <p className="text-xs text-[var(--text-muted)]">Jakarta, Indonesia</p>
               </div>
             </div>
           </div>

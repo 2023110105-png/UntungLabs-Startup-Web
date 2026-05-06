@@ -87,19 +87,19 @@ export default function Positioning() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-[120px] md:py-[160px] bg-[#0a0a0f]">
+    <section ref={sectionRef} className="relative py-[120px] md:py-[160px] bg-[var(--canvas)]">
       <div className="max-w-[1280px] mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left: Text */}
           <div ref={textRef}>
-            <p className="animate-item text-xs font-medium tracking-[0.15em] text-[#52525b] uppercase mb-6">
+            <p className="animate-item text-xs font-medium tracking-[0.15em] text-[var(--text-muted)] uppercase mb-6">
               Why We Exist
             </p>
-            <h2 className="animate-item text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[#f5f5f7] mb-6">
+            <h2 className="animate-item text-3xl md:text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-[var(--text-primary)] mb-6">
               Most businesses don't fail because of bad products. They fail because their{' '}
               <span className="gradient-text">systems break under growth.</span>
             </h2>
-            <p className="animate-item text-base text-[#a1a1aa] max-w-[520px] leading-relaxed">
+            <p className="animate-item text-base text-[var(--text-secondary)] max-w-[520px] leading-relaxed">
               We've seen it repeatedly — manual spreadsheets, disconnected tools, and reactive
               processes that collapse at scale. UntungLabs builds the infrastructure that keeps
               operations smooth, data connected, and teams aligned as you grow.
@@ -110,13 +110,13 @@ export default function Positioning() {
               {values.map((value, i) => (
                 <div
                   key={i}
-                  className="value-card card-surface p-6 hover:border-white/[0.12] transition-all duration-400 hover:-translate-y-1"
+                  className="value-card card-surface p-6 hover:border-[var(--border-hover)] transition-all duration-400 hover:-translate-y-1"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#7c3aed]/10 flex items-center justify-center mb-4">
                     <value.icon size={20} className="text-[#7c3aed]" />
                   </div>
-                  <h3 className="text-base font-medium text-[#f5f5f7] mb-2">{value.title}</h3>
-                  <p className="text-sm text-[#a1a1aa] leading-relaxed">{value.description}</p>
+                  <h3 className="text-base font-medium text-[var(--text-primary)] mb-2">{value.title}</h3>
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{value.description}</p>
                 </div>
               ))}
             </div>
